@@ -1,0 +1,545 @@
+﻿<UserControl x:Class="PM_QuanLyNhanSu.Views.SalaryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:viewModels="clr-namespace:PM_QuanLyNhanSu.ViewModels"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=viewModels:SalaryViewModel, IsDesignTimeCreatable=False}"
+             Background="#F4F6FC">
+
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+        <SolidColorBrush x:Key="PrimaryBrush" Color="#155EEF"/>
+        <SolidColorBrush x:Key="PrimaryDarkBrush" Color="#004EEB"/>
+        <SolidColorBrush x:Key="PrimaryTextBrush" Color="#101828"/>
+        <SolidColorBrush x:Key="SecondaryTextBrush" Color="#667085"/>
+        <SolidColorBrush x:Key="BorderBrush" Color="#E4E7EC"/>
+
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="Padding" Value="18"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="18" ShadowDepth="2" Opacity="0.06" Color="#344054"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="InputStyle" TargetType="TextBox">
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Padding" Value="11,0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#D0D5DD"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        </Style>
+
+        <Style x:Key="ReadOnlyInputStyle" TargetType="TextBox" BasedOn="{StaticResource InputStyle}">
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="Background" Value="#F9FAFB"/>
+            <Setter Property="Foreground" Value="#475467"/>
+        </Style>
+
+        <Style x:Key="ComboStyle" TargetType="ComboBox">
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Padding" Value="9,0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#D0D5DD"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <Style x:Key="DatePickerStyle" TargetType="DatePicker">
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="BorderBrush" Value="#D0D5DD"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Padding" Value="15,0"/>
+            <Setter Property="Background" Value="{StaticResource PrimaryBrush}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBorder"
+                                Padding="{TemplateBinding Padding}"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="Background" Value="{StaticResource PrimaryDarkBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="ButtonBorder" Property="Background" Value="#D0D5DD"/>
+                                <Setter Property="Foreground" Value="#98A2B3"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryButtonStyle" TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#344054"/>
+            <Setter Property="BorderBrush" Value="#D0D5DD"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBorder"
+                                Padding="{TemplateBinding Padding}"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="Background" Value="#F2F4F7"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="ButtonBorder" Property="Background" Value="#F2F4F7"/>
+                                <Setter Property="Foreground" Value="#98A2B3"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SuccessButtonStyle" TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
+            <Setter Property="Background" Value="#039855"/>
+        </Style>
+        <Style x:Key="WarningButtonStyle" TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
+            <Setter Property="Background" Value="#DC6803"/>
+        </Style>
+        <Style x:Key="DangerButtonStyle" TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
+            <Setter Property="Background" Value="#D92D20"/>
+        </Style>
+
+        <Style x:Key="LabelStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#344054"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,0,0,7"/>
+        </Style>
+
+        <Style x:Key="DataGridHeaderStyle" TargetType="DataGridColumnHeader">
+            <Setter Property="Height" Value="42"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="Background" Value="#F9FAFB"/>
+            <Setter Property="Foreground" Value="#475467"/>
+            <Setter Property="BorderBrush" Value="#EAECF0"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+
+        <Style x:Key="DataGridCellStyle" TargetType="DataGridCell">
+            <Setter Property="Padding" Value="10,7"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        </Style>
+
+        <Style TargetType="TabItem">
+            <Setter Property="Padding" Value="14,9"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <Grid Margin="22">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="850"/>
+            </Grid.RowDefinitions>
+
+            <!-- HEADER -->
+            <Grid Grid.Row="0" Margin="0,0,0,18">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Quản lý lương" Foreground="#101828" FontSize="27" FontWeight="Bold"/>
+                    <TextBlock Margin="0,5,0,0"
+                               Text="Tạo bảng lương theo kỳ, tính ngày công/nghỉ hưởng lương, duyệt và thanh toán."
+                               Foreground="#667085" FontSize="13"/>
+                    <TextBlock Margin="0,4,0,0" Text="{Binding PermissionText}" Foreground="#98A2B3" FontSize="11"/>
+                </StackPanel>
+                <Button Grid.Column="1" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding ReloadCommand}" Content="Tải lại dữ liệu"/>
+            </Grid>
+
+            <!-- KPI -->
+            <UniformGrid Grid.Row="1" Margin="0,0,0,18" Columns="5">
+                <Border Margin="0,0,10,0" Style="{StaticResource CardStyle}" Padding="15">
+                    <StackPanel>
+                        <TextBlock Text="Tổng phiếu" Foreground="#667085" FontSize="11"/>
+                        <TextBlock Margin="0,7,0,0" Text="{Binding TotalSalaryCountText}" Foreground="#101828" FontSize="23" FontWeight="Bold"/>
+                    </StackPanel>
+                </Border>
+                <Border Margin="0,0,10,0" Style="{StaticResource CardStyle}" Padding="15">
+                    <StackPanel>
+                        <TextBlock Text="Bản nháp" Foreground="#667085" FontSize="11"/>
+                        <TextBlock Margin="0,7,0,0" Text="{Binding DraftCountText}" Foreground="#B54708" FontSize="23" FontWeight="Bold"/>
+                    </StackPanel>
+                </Border>
+                <Border Margin="0,0,10,0" Style="{StaticResource CardStyle}" Padding="15">
+                    <StackPanel>
+                        <TextBlock Text="Đã duyệt" Foreground="#667085" FontSize="11"/>
+                        <TextBlock Margin="0,7,0,0" Text="{Binding ApprovedCountText}" Foreground="#175CD3" FontSize="23" FontWeight="Bold"/>
+                    </StackPanel>
+                </Border>
+                <Border Margin="0,0,10,0" Style="{StaticResource CardStyle}" Padding="15">
+                    <StackPanel>
+                        <TextBlock Text="Đã thanh toán" Foreground="#667085" FontSize="11"/>
+                        <TextBlock Margin="0,7,0,0" Text="{Binding PaidCountText}" Foreground="#027A48" FontSize="23" FontWeight="Bold"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardStyle}" Padding="15">
+                    <StackPanel>
+                        <TextBlock Text="Tổng thực nhận" Foreground="#667085" FontSize="11"/>
+                        <TextBlock Margin="0,7,0,0" Text="{Binding TotalNetAmountText}" Foreground="#6938EF" FontSize="20" FontWeight="Bold"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- GENERATION -->
+            <Border Grid.Row="2" Margin="0,0,0,18" Style="{StaticResource CardStyle}"
+                    Visibility="{Binding CanManage, Converter={StaticResource BoolToVisibilityConverter}}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid Grid.Row="0" Margin="0,0,0,13">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="Tạo bảng lương theo kỳ" Foreground="#101828" FontSize="16" FontWeight="SemiBold"/>
+                            <TextBlock Margin="0,4,0,0" Text="Lấy lương cơ bản từ hợp đồng có hiệu lực trong kỳ, ngày công từ attendance và nghỉ hằng năm APPROVED."
+                                       Foreground="#667085" FontSize="11"/>
+                        </StackPanel>
+                        <Button Grid.Column="1" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding GeneratePeriodCommand}" Content="Tạo bảng lương DRAFT"/>
+                    </Grid>
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="155"/>
+                            <ColumnDefinition Width="235"/>
+                            <ColumnDefinition Width="120"/>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="150"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="Kỳ lương *"/>
+                            <DatePicker Style="{StaticResource DatePickerStyle}" SelectedDate="{Binding GenerationPeriod}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="Phòng ban"/>
+                            <ComboBox Style="{StaticResource ComboStyle}" ItemsSource="{Binding Departments}"
+                                      SelectedItem="{Binding SelectedGenerationDepartment}" DisplayMemberPath="DisplayName"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Margin="0,0,10,0">
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="Ngày công chuẩn *"/>
+                            <TextBox Style="{StaticResource InputStyle}" Text="{Binding GenerationStandardWorkDaysText, UpdateSourceTrigger=PropertyChanged}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="3" Margin="0,0,10,0">
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="Phụ cấp mặc định"/>
+                            <TextBox Style="{StaticResource InputStyle}" Text="{Binding GenerationAllowanceText, UpdateSourceTrigger=PropertyChanged}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="4" Margin="0,0,10,0">
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="Khấu trừ bảo hiểm"/>
+                            <TextBox Style="{StaticResource InputStyle}" Text="{Binding GenerationInsuranceText, UpdateSourceTrigger=PropertyChanged}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="5" Margin="0,0,10,0">
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="Khấu trừ thuế"/>
+                            <TextBox Style="{StaticResource InputStyle}" Text="{Binding GenerationTaxText, UpdateSourceTrigger=PropertyChanged}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="6">
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="Khấu trừ khác"/>
+                            <TextBox Style="{StaticResource InputStyle}" Text="{Binding GenerationOtherDeductionText, UpdateSourceTrigger=PropertyChanged}"/>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- FILTER -->
+            <Border Grid.Row="3" Margin="0,0,0,18" Style="{StaticResource CardStyle}" Padding="14">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="165"/>
+                        <ColumnDefinition Width="225"/>
+                        <ColumnDefinition Width="190"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox Grid.Column="0" Margin="0,0,10,0" Style="{StaticResource InputStyle}"
+                             Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                             ToolTip="Tìm mã nhân viên, họ tên, phòng ban hoặc mã giao dịch"/>
+                    <DatePicker Grid.Column="1" Margin="0,0,10,0" Style="{StaticResource DatePickerStyle}" SelectedDate="{Binding FilterPeriod}"/>
+                    <ComboBox Grid.Column="2" Margin="0,0,10,0" Style="{StaticResource ComboStyle}" ItemsSource="{Binding Departments}"
+                              SelectedItem="{Binding SelectedDepartmentFilter}" DisplayMemberPath="DisplayName"/>
+                    <ComboBox Grid.Column="3" Margin="0,0,10,0" Style="{StaticResource ComboStyle}" ItemsSource="{Binding StatusFilters}"
+                              SelectedItem="{Binding SelectedStatusFilter}" DisplayMemberPath="DisplayName"/>
+                    <Button Grid.Column="4" Margin="0,0,8,0" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding SearchCommand}" Content="Tìm kiếm"/>
+                    <Button Grid.Column="5" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding ClearSearchCommand}" Content="Làm mới"/>
+                </Grid>
+            </Border>
+
+            <!-- MAIN -->
+            <Grid Grid.Row="4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.45*"/>
+                    <ColumnDefinition Width="18"/>
+                    <ColumnDefinition Width="1.15*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid Grid.Row="0" Margin="0,0,0,14">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="Danh sách bảng lương" Foreground="#101828" FontSize="16" FontWeight="SemiBold"/>
+                                <TextBlock Margin="0,4,0,0" Text="Chọn một dòng để xem phiếu lương chi tiết." Foreground="#667085" FontSize="11"/>
+                            </StackPanel>
+                            <Border Grid.Column="1" Padding="10,5" Background="#EEF4FF" CornerRadius="12">
+                                <TextBlock Text="{Binding SalaryCountText}" Foreground="#155EEF" FontSize="11" FontWeight="SemiBold"/>
+                            </Border>
+                        </Grid>
+
+                        <DataGrid Grid.Row="1" ItemsSource="{Binding Salaries}" SelectedItem="{Binding SelectedSalary, Mode=TwoWay}"
+                                  AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False"
+                                  HeadersVisibility="Column" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#EAECF0"
+                                  Background="White" BorderThickness="0" RowHeight="50"
+                                  ColumnHeaderStyle="{StaticResource DataGridHeaderStyle}" CellStyle="{StaticResource DataGridCellStyle}"
+                                  SelectionMode="Single" SelectionUnit="FullRow">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Kỳ" Width="75" Binding="{Binding PeriodText}"/>
+                                <DataGridTextColumn Header="Nhân viên" Width="175" Binding="{Binding EmployeeDisplayName}"/>
+                                <DataGridTextColumn Header="Phòng ban" Width="145" Binding="{Binding DepartmentName}"/>
+                                <DataGridTextColumn Header="Công + phép" Width="105" Binding="{Binding PayableDaysText}"/>
+                                <DataGridTextColumn Header="Lương gộp" Width="115" Binding="{Binding GrossSalaryText}"/>
+                                <DataGridTextColumn Header="Thực nhận" Width="115" Binding="{Binding NetSalaryText}"/>
+                                <DataGridTemplateColumn Header="Trạng thái" Width="110">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Border Padding="9,4" HorizontalAlignment="Left" Background="{Binding StatusBackground}" CornerRadius="10">
+                                                <TextBlock Text="{Binding StatusText}" Foreground="{Binding StatusForeground}" FontSize="10" FontWeight="SemiBold"/>
+                                            </Border>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <TextBlock Grid.Row="2" Margin="0,12,0,0" Text="{Binding LoadingText}" Foreground="#667085" FontSize="11"/>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Column="2" Style="{StaticResource CardStyle}" Padding="0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Margin="18,18,18,12">
+                            <TextBlock Text="{Binding FormTitle}" Foreground="#101828" FontSize="17" FontWeight="SemiBold"/>
+                            <TextBlock Margin="0,5,0,0" Text="{Binding FormDescription}" Foreground="#667085" FontSize="11" TextWrapping="Wrap"/>
+                        </StackPanel>
+
+                        <TabControl Grid.Row="1" Margin="14,0" Background="White" BorderBrush="#EAECF0" BorderThickness="1">
+                            <TabItem Header="Phiếu lương">
+                                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                    <StackPanel Margin="16">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="Nhân viên"/>
+                                        <TextBox Margin="0,0,0,12" Style="{StaticResource ReadOnlyInputStyle}" Text="{Binding EmployeeDisplayText, Mode=OneWay}"/>
+                                        <UniformGrid Columns="3" Margin="0,0,0,12">
+                                            <StackPanel Margin="0,0,8,0">
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="Phòng ban"/>
+                                                <TextBox Style="{StaticResource ReadOnlyInputStyle}" Text="{Binding DepartmentDisplayText, Mode=OneWay}"/>
+                                            </StackPanel>
+                                            <StackPanel Margin="4,0">
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="Chức vụ"/>
+                                                <TextBox Style="{StaticResource ReadOnlyInputStyle}" Text="{Binding PositionDisplayText, Mode=OneWay}"/>
+                                            </StackPanel>
+                                            <StackPanel Margin="8,0,0,0">
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="Kỳ lương"/>
+                                                <TextBox Style="{StaticResource ReadOnlyInputStyle}" Text="{Binding PeriodDisplayText, Mode=OneWay}"/>
+                                            </StackPanel>
+                                        </UniformGrid>
+
+                                        <TextBlock Margin="0,3,0,10" Text="Ngày công" Foreground="#101828" FontSize="14" FontWeight="SemiBold"/>
+                                        <UniformGrid Columns="3" Margin="0,0,0,12">
+                                            <StackPanel Margin="0,0,8,0">
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="Ngày công chuẩn"/>
+                                                <TextBox Style="{StaticResource InputStyle}" Text="{Binding StandardWorkDaysText, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding CanEditDraft}"/>
+                                            </StackPanel>
+                                            <StackPanel Margin="4,0">
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="Ngày công thực tế"/>
+                                                <TextBox Style="{StaticResource InputStyle}" Text="{Binding ActualWorkDaysText, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding CanEditDraft}"/>
+                                            </StackPanel>
+                                            <StackPanel Margin="8,0,0,0">
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="Nghỉ hưởng lương"/>
+                                                <TextBox Style="{StaticResource InputStyle}" Text="{Binding PaidLeaveDaysText, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding CanEditDraft}"/>
+                                            </StackPanel>
+                                        </UniformGrid>
+
+                                        <TextBlock Margin="0,3,0,10" Text="Thu nhập" Foreground="#101828" FontSize="14" FontWeight="SemiBold"/>
+                                        <UniformGrid Columns="2" Margin="0,0,0,12">
+                                            <StackPanel Margin="0,0,8,10">
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="Lương cơ bản"/>
+                                                <TextBox Style="{StaticResource InputStyle}" Text="{Binding BasicSalaryText, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding CanEditDraft}"/>
+                                            </StackPanel>
+                                            <StackPanel Margin="8,0,0,10">
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="Phụ cấp"/>
+                                                <TextBox Style="{StaticResource InputStyle}" Text="{Binding AllowanceAmountText, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding CanEditDraft}"/>
+                                            </StackPanel>
+                                            <StackPanel Margin="0,0,8,0">
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="Tiền tăng ca"/>
+                                                <TextBox Style="{StaticResource InputStyle}" Text="{Binding OvertimePayText, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding CanEditDraft}"/>
+                                            </StackPanel>
+                                            <StackPanel Margin="8,0,0,0">
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="Tiền thưởng"/>
+                                                <TextBox Style="{StaticResource ReadOnlyInputStyle}" Text="{Binding RewardAmountText, Mode=OneWay}"/>
+                                            </StackPanel>
+                                        </UniformGrid>
+
+                                        <TextBlock Margin="0,3,0,10" Text="Khấu trừ" Foreground="#101828" FontSize="14" FontWeight="SemiBold"/>
+                                        <UniformGrid Columns="2" Margin="0,0,0,12">
+                                            <StackPanel Margin="0,0,8,10">
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="Kỷ luật"/>
+                                                <TextBox Style="{StaticResource ReadOnlyInputStyle}" Text="{Binding DisciplineDeductionText, Mode=OneWay}"/>
+                                            </StackPanel>
+                                            <StackPanel Margin="8,0,0,10">
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="Bảo hiểm"/>
+                                                <TextBox Style="{StaticResource InputStyle}" Text="{Binding InsuranceDeductionText, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding CanEditDraft}"/>
+                                            </StackPanel>
+                                            <StackPanel Margin="0,0,8,0">
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="Thuế"/>
+                                                <TextBox Style="{StaticResource InputStyle}" Text="{Binding TaxDeductionText, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding CanEditDraft}"/>
+                                            </StackPanel>
+                                            <StackPanel Margin="8,0,0,0">
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="Khấu trừ khác"/>
+                                                <TextBox Style="{StaticResource InputStyle}" Text="{Binding OtherDeductionText, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding CanEditDraft}"/>
+                                            </StackPanel>
+                                        </UniformGrid>
+
+                                        <UniformGrid Columns="2" Margin="0,2,0,14">
+                                            <Border Margin="0,0,7,0" Padding="13" Background="#EEF4FF" CornerRadius="9">
+                                                <StackPanel>
+                                                    <TextBlock Text="Lương gộp dự kiến" Foreground="#475467" FontSize="10"/>
+                                                    <TextBlock Margin="0,5,0,0" Text="{Binding GrossPreviewText}" Foreground="#175CD3" FontSize="18" FontWeight="Bold"/>
+                                                </StackPanel>
+                                            </Border>
+                                            <Border Margin="7,0,0,0" Padding="13" Background="#ECFDF3" CornerRadius="9">
+                                                <StackPanel>
+                                                    <TextBlock Text="Thực nhận dự kiến" Foreground="#475467" FontSize="10"/>
+                                                    <TextBlock Margin="0,5,0,0" Text="{Binding NetPreviewText}" Foreground="#027A48" FontSize="18" FontWeight="Bold"/>
+                                                </StackPanel>
+                                            </Border>
+                                        </UniformGrid>
+
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="Ghi chú"/>
+                                        <TextBox Height="90" Padding="10" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
+                                                 Text="{Binding Note, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding CanEditDraft}"
+                                                 BorderBrush="#D0D5DD" BorderThickness="1" FontSize="12"/>
+                                    </StackPanel>
+                                </ScrollViewer>
+                            </TabItem>
+
+                            <TabItem Header="Duyệt &amp; thanh toán">
+                                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                    <StackPanel Margin="16">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="Người duyệt"/>
+                                        <TextBox Margin="0,0,0,12" Style="{StaticResource ReadOnlyInputStyle}" Text="{Binding ApprovedByText, Mode=OneWay}"/>
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="Thời điểm duyệt"/>
+                                        <TextBox Margin="0,0,0,12" Style="{StaticResource ReadOnlyInputStyle}" Text="{Binding ApprovedAtText, Mode=OneWay}"/>
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="Tài khoản ngân hàng nhân viên"/>
+                                        <TextBox Margin="0,0,0,16" Style="{StaticResource ReadOnlyInputStyle}" Text="{Binding EmployeeBankText, Mode=OneWay}"/>
+
+                                        <Border Margin="0,0,0,15" Padding="11" Background="#FFFAEB" BorderBrush="#FEDF89" BorderThickness="1" CornerRadius="8">
+                                            <TextBlock Text="Chỉ bảng lương APPROVED mới được thanh toán. Chuyển khoản bắt buộc nhập mã giao dịch."
+                                                       Foreground="#B54708" FontSize="10" TextWrapping="Wrap"/>
+                                        </Border>
+
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="Phương thức thanh toán"/>
+                                        <ComboBox Margin="0,0,0,12" Style="{StaticResource ComboStyle}" ItemsSource="{Binding PaymentMethods}"
+                                                  SelectedItem="{Binding SelectedPaymentMethod}" DisplayMemberPath="DisplayName" IsEnabled="{Binding CanPay}"/>
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="Ngày thanh toán"/>
+                                        <DatePicker Margin="0,0,0,12" Style="{StaticResource DatePickerStyle}" SelectedDate="{Binding PaymentDate}" IsEnabled="{Binding CanPay}"/>
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="Mã giao dịch"/>
+                                        <TextBox Margin="0,0,0,6" Style="{StaticResource InputStyle}"
+                                                 Text="{Binding PaymentReference, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding CanPay}"/>
+                                        <TextBlock Margin="0,0,0,15" Text="Bắt buộc khi chọn Chuyển khoản; để trống khi thanh toán Tiền mặt."
+                                                   Foreground="#98A2B3" FontSize="10"/>
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="Ngày đã thanh toán"/>
+                                        <TextBox Style="{StaticResource ReadOnlyInputStyle}" Text="{Binding PaidAtText, Mode=OneWay}"/>
+                                    </StackPanel>
+                                </ScrollViewer>
+                            </TabItem>
+                        </TabControl>
+
+                        <StackPanel Grid.Row="2" Margin="18,12,18,18">
+                            <Border Margin="0,0,0,10" Padding="11" Background="#FEF3F2" BorderBrush="#FECDCA" BorderThickness="1" CornerRadius="8"
+                                    Visibility="{Binding HasError, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <TextBlock Text="{Binding ErrorMessage}" Foreground="#D92D20" FontSize="11" TextWrapping="Wrap"/>
+                            </Border>
+                            <Border Margin="0,0,0,10" Padding="11" Background="#ECFDF3" BorderBrush="#ABEFC6" BorderThickness="1" CornerRadius="8"
+                                    Visibility="{Binding HasSuccess, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <TextBlock Text="{Binding SuccessMessage}" Foreground="#039855" FontSize="11" TextWrapping="Wrap"/>
+                            </Border>
+                            <WrapPanel>
+                                <Button Margin="0,0,8,8" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding RecalculateCommand}"
+                                        IsEnabled="{Binding CanEditDraft}" Content="Tính lại dữ liệu nguồn"/>
+                                <Button Margin="0,0,8,8" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding SaveDraftCommand}"
+                                        IsEnabled="{Binding CanEditDraft}" Content="Lưu bản nháp"/>
+                                <Button Margin="0,0,8,8" Style="{StaticResource SuccessButtonStyle}" Command="{Binding ApproveCommand}"
+                                        IsEnabled="{Binding CanApprove}" Content="Duyệt lương"/>
+                                <Button Margin="0,0,8,8" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding PayCommand}"
+                                        IsEnabled="{Binding CanPay}" Content="Thanh toán"/>
+                                <Button Margin="0,0,0,8" Style="{StaticResource DangerButtonStyle}" Command="{Binding CancelSalaryCommand}"
+                                        IsEnabled="{Binding CanCancel}" Content="Hủy bảng lương"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

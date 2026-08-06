@@ -1,0 +1,18 @@
+| Thứ tự | Giao diện                    | Lý do                                      |
+| -----: | ---------------------------- | ------------------------------------------ |
+|      1 | Đăng nhập                    | Kiểm tra tài khoản và phân quyền           |
+|      2 | MainWindow/Shell             | Khung điều hướng cho toàn hệ thống         |
+|      3 | Quản lý phòng ban            | Danh mục nền                               |
+|      4 | Quản lý chức vụ              | Danh mục nền                               |
+|      5 | Danh sách/tra cứu nhân viên  | Trung tâm của phần mềm                     |
+|      6 | Thêm/cập nhật nhân viên      | Phụ thuộc phòng ban và chức vụ             |
+|      7 | Quản lý tài khoản và vai trò | Phụ thuộc nhân viên                        |
+|      8 | Quản lý hợp đồng             | Phụ thuộc nhân viên và chức vụ             |
+|      9 | Chấm công                    | Đầu vào tính lương                         |
+|     10 | Nghỉ phép                    | Đầu vào tính lương                         |
+|     11 | Tạo bảng lương               | Phụ thuộc chấm công, nghỉ phép, hợp đồng   |
+|     12 | Chi tiết phiếu lương         | Phụ thuộc bảng lương                       |
+|     13 | Thưởng/kỷ luật               | Phụ thuộc nhân viên                        |
+|     14 | Áp dụng thưởng/kỷ luật       | Phụ thuộc bảng lương `DRAFT`               |
+|     15 | Dashboard                    | Chỉ có ý nghĩa khi đã có dữ liệu nghiệp vụ |
+|     16 | Report                       | Làm sau cùng                               |

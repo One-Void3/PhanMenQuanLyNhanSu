@@ -1,0 +1,85 @@
+﻿{
+   "CodeGenerationMode": 4,
+   "ContextClassName": "QuanLyNhanSuContext",
+   "ContextNamespace": null,
+   "FilterSchemas": false,
+   "IncludeConnectionString": false,
+   "ModelNamespace": null,
+   "OutputContextPath": null,
+   "OutputPath": "Models",
+   "PreserveCasingWithRegex": true,
+   "ProjectRootNamespace": "PM_QuanLyNhanSu",
+   "Schemas": null,
+   "SelectedHandlebarsLanguage": 2,
+   "SelectedToBeGenerated": 0,
+   "T4TemplatePath": null,
+   "Tables": [
+      {
+         "Name": "public.account",
+         "ObjectType": 0
+      },
+      {
+         "Name": "public.approle",
+         "ObjectType": 0
+      },
+      {
+         "Name": "public.attendance",
+         "ObjectType": 0
+      },
+      {
+         "Name": "public.contract",
+         "ObjectType": 0
+      },
+      {
+         "Name": "public.department",
+         "ObjectType": 0
+      },
+      {
+         "Name": "public.employee",
+         "ObjectType": 0
+      },
+      {
+         "Name": "public.jobposition",
+         "ObjectType": 0
+      },
+      {
+         "Name": "public.leaverequest",
+         "ObjectType": 0
+      },
+      {
+         "Name": "public.rewarddiscipline",
+         "ObjectType": 0
+      },
+      {
+         "Name": "public.salary",
+         "ObjectType": 0
+      }
+   ],
+   "UiHint": null,
+   "UncountableWords": null,
+   "UseAsyncStoredProcedureCalls": true,
+   "UseBoolPropertiesWithoutDefaultSql": false,
+   "UseDatabaseNames": false,
+   "UseDatabaseNamesForRoutines": true,
+   "UseDateOnlyTimeOnly": true,
+   "UseDbContextSplitting": false,
+   "UseDecimalDataAnnotationForSprocResult": true,
+   "UseFluentApiOnly": true,
+   "UseHandleBars": false,
+   "UseHierarchyId": false,
+   "UseInflector": true,
+   "UseInternalAccessModifiersForSprocsAndFunctions": false,
+   "UseLegacyPluralizer": false,
+   "UseManyToManyEntity": false,
+   "UseNoDefaultConstructor": false,
+   "UseNoNavigations": false,
+   "UseNoObjectFilter": false,
+   "UseNodaTime": false,
+   "UseNullableReferences": false,
+   "UsePrefixNavigationNaming": false,
+   "UseSchemaFolders": false,
+   "UseSchemaNamespaces": false,
+   "UseSpatial": false,
+   "UseT4": false,
+   "UseT4Split": false
+}

@@ -1,0 +1,531 @@
+﻿<Window x:Class="PM_QuanLyNhanSu.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Hệ thống quản lý nhân sự"
+        Width="1400"
+        Height="820"
+        MinWidth="1100"
+        MinHeight="680"
+        WindowStartupLocation="CenterScreen"
+        Background="#F4F6FC"
+        FontFamily="Segoe UI">
+
+    <Window.Resources>
+        <BooleanToVisibilityConverter
+            x:Key="BoolToVisibilityConverter"/>
+        <!-- Nút menu chung -->
+        <Style x:Key="SidebarMenuButtonStyle"
+               TargetType="Button">
+
+            <Setter Property="Height"
+                    Value="42"/>
+
+            <Setter Property="Margin"
+                    Value="10,2"/>
+
+            <Setter Property="Padding"
+                    Value="13,0"/>
+
+            <Setter Property="HorizontalContentAlignment"
+                    Value="Stretch"/>
+
+            <Setter Property="Background"
+                    Value="Transparent"/>
+
+            <Setter Property="Foreground"
+                    Value="#CBD5E1"/>
+
+            <Setter Property="BorderThickness"
+                    Value="0"/>
+
+            <Setter Property="Cursor"
+                    Value="Hand"/>
+
+            <Setter Property="FontSize"
+                    Value="13"/>
+
+            <Setter Property="FocusVisualStyle"
+                    Value="{x:Null}"/>
+
+            <Setter Property="Template">
+
+                <Setter.Value>
+
+                    <ControlTemplate TargetType="Button">
+
+                        <Border x:Name="MenuBorder"
+                                Padding="{TemplateBinding Padding}"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="7">
+
+                            <ContentPresenter
+                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalAlignment="Center"/>
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+
+                            <Trigger Property="IsMouseOver"
+                                     Value="True">
+
+                                <Setter TargetName="MenuBorder"
+                                        Property="Background"
+                                        Value="#1E3A5F"/>
+
+                                <Setter Property="Foreground"
+                                        Value="White"/>
+                            </Trigger>
+
+                            <Trigger Property="IsPressed"
+                                     Value="True">
+
+                                <Setter TargetName="MenuBorder"
+                                        Property="Background"
+                                        Value="#2563EB"/>
+                            </Trigger>
+
+                            <Trigger Property="IsEnabled"
+                                     Value="False">
+
+                                <Setter Property="Opacity"
+                                        Value="0.55"/>
+                            </Trigger>
+
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Nút Tổng quan đang được chọn -->
+        <Style x:Key="ActiveSidebarMenuButtonStyle"
+               TargetType="Button"
+               BasedOn="{StaticResource SidebarMenuButtonStyle}">
+
+            <Setter Property="Background"
+                    Value="#2563EB"/>
+
+            <Setter Property="Foreground"
+                    Value="White"/>
+
+            <Setter Property="FontWeight"
+                    Value="SemiBold"/>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid>
+
+        <Grid.ColumnDefinitions>
+            <!-- Sidebar -->
+            <ColumnDefinition Width="235"/>
+
+            <!-- Nội dung -->
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ==================================================
+             SIDEBAR BÊN TRÁI
+             ================================================== -->
+
+        <Border Grid.Column="0"
+                Background="#101828">
+
+            <Grid>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Logo -->
+                <Border Grid.Row="0"
+                        Padding="20,22,16,18"
+                        BorderBrush="#243247"
+                        BorderThickness="0,0,0,1">
+
+                    <StackPanel Orientation="Horizontal">
+
+                        <Border Width="38"
+                                Height="38"
+                                Background="#2563EB"
+                                CornerRadius="10">
+
+                            <TextBlock Text="&#xE77B;"
+                                       FontFamily="Segoe MDL2 Assets"
+                                       FontSize="19"
+                                       Foreground="White"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"/>
+                        </Border>
+
+                        <StackPanel Margin="11,0,0,0"
+                                    VerticalAlignment="Center">
+
+                            <TextBlock Text="HR MANAGEMENT"
+                                       Foreground="White"
+                                       FontSize="14"
+                                       FontWeight="Bold"/>
+
+                            <TextBlock Margin="0,2,0,0"
+                                       Text="Hệ thống quản trị"
+                                       Foreground="#94A3B8"
+                                       FontSize="10"/>
+                        </StackPanel>
+
+                    </StackPanel>
+                </Border>
+
+                <!-- Danh sách menu -->
+                <ScrollViewer Grid.Row="1"
+                              Margin="0,10,0,8"
+                              VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled">
+
+                    <StackPanel>
+
+                        <!-- Tổng quan -->
+                        <Button Style="{StaticResource SidebarMenuButtonStyle}"
+        Visibility="{Binding ShowDashboardMenu,
+            Converter={StaticResource BoolToVisibilityConverter}}"
+        Command="{Binding NavigateDashboardCommand}">
+
+                            <Grid>
+
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="28"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Grid.Column="0"
+                                           Text="&#xE80F;"
+                                           FontFamily="Segoe MDL2 Assets"
+                                           FontSize="16"
+                                           VerticalAlignment="Center"/>
+
+                                <TextBlock Grid.Column="1"
+                                           Text="Tổng quan"
+                                           VerticalAlignment="Center"/>
+                            </Grid>
+                        </Button>
+
+                        <!-- Phòng ban -->
+                        <Button Style="{StaticResource SidebarMenuButtonStyle}"
+        Visibility="{Binding ShowDepartmentMenu,
+            Converter={StaticResource BoolToVisibilityConverter}}"
+        Command="{Binding NavigateDepartmentCommand}">
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="28"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Text="&#xE902;"
+                                           FontFamily="Segoe MDL2 Assets"
+                                           FontSize="16"/>
+
+                                <TextBlock Grid.Column="1"
+                                           Text="Phòng ban"/>
+                            </Grid>
+                        </Button>
+
+                        <!-- Chức vụ -->
+                        <Button Style="{StaticResource SidebarMenuButtonStyle}"
+        Visibility="{Binding ShowJobPositionMenu,
+            Converter={StaticResource BoolToVisibilityConverter}}" Command="{Binding NavigateJobPositionCommand}">
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="28"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Text="&#xE8D4;"
+                                           FontFamily="Segoe MDL2 Assets"
+                                           FontSize="16"/>
+
+                                <TextBlock Grid.Column="1"
+                                           Text="Chức vụ"/>
+                            </Grid>
+                        </Button>
+
+                        <!-- Nhân viên -->
+                        <Button Style="{StaticResource SidebarMenuButtonStyle}"
+        Visibility="{Binding ShowEmployeeMenu,
+            Converter={StaticResource BoolToVisibilityConverter}}"
+        Command="{Binding NavigateEmployeeCommand}">
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="28"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Text="&#xE716;"
+                                           FontFamily="Segoe MDL2 Assets"
+                                           FontSize="16"/>
+
+                                <TextBlock Grid.Column="1"
+                                           Text="Nhân viên"/>
+                            </Grid>
+                        </Button>
+
+                        <!-- Tài khoản và vai trò -->
+                        <Button Style="{StaticResource SidebarMenuButtonStyle}"
+        Visibility="{Binding ShowAccountRoleMenu,
+            Converter={StaticResource BoolToVisibilityConverter}}" Command="{Binding NavigateAccountRoleCommand}">
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="28"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Text="&#xE77B;"
+                                           FontFamily="Segoe MDL2 Assets"
+                                           FontSize="16"/>
+
+                                <TextBlock Grid.Column="1"
+                                           Text="Tài khoản &amp; vai trò"/>
+                            </Grid>
+                        </Button>
+
+                        <!-- Hợp đồng -->
+                        <Button Style="{StaticResource SidebarMenuButtonStyle}"
+        Visibility="{Binding ShowContractMenu,
+            Converter={StaticResource BoolToVisibilityConverter}}" Command="{Binding NavigateContractCommand}">
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="28"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Text="&#xE8A5;"
+                                           FontFamily="Segoe MDL2 Assets"
+                                           FontSize="16"/>
+
+                                <TextBlock Grid.Column="1"
+                                           Text="Hợp đồng"/>
+                            </Grid>
+                        </Button>
+
+                        <!-- Chấm công -->
+                        <Button Style="{StaticResource SidebarMenuButtonStyle}"
+        Visibility="{Binding ShowAttendanceMenu,
+            Converter={StaticResource BoolToVisibilityConverter}}"
+        Command="{Binding NavigateAttendanceCommand}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="28"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Text="&#xE787;"
+                                   FontFamily="Segoe MDL2 Assets" FontSize="16"/>
+
+                                <TextBlock Grid.Column="1" Text="Chấm công"/>
+                            </Grid>
+                        </Button>
+
+                        <!-- Nghỉ phép -->
+                        <Button Style="{StaticResource SidebarMenuButtonStyle}"
+        Visibility="{Binding ShowLeaveRequestMenu,
+            Converter={StaticResource BoolToVisibilityConverter}}" Command="{Binding NavigateLeaveRequestCommand}">
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="28"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Text="&#xE8D7;"
+                                           FontFamily="Segoe MDL2 Assets"
+                                           FontSize="16"/>
+
+                                <TextBlock Grid.Column="1"
+                                           Text="Nghỉ phép"/>
+                            </Grid>
+                        </Button>
+
+                        <!-- Bảng lương -->
+                        <Button Style="{StaticResource SidebarMenuButtonStyle}"
+        Visibility="{Binding ShowSalaryMenu,
+            Converter={StaticResource BoolToVisibilityConverter}}" Command="{Binding NavigateSalaryCommand}">
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="28"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Text="&#xE8C7;"
+                                           FontFamily="Segoe MDL2 Assets"
+                                           FontSize="16"/>
+
+                                <TextBlock Grid.Column="1"
+                                           Text="Bảng lương"/>
+                            </Grid>
+                        </Button>
+
+                        <!-- Thưởng/Kỷ luật -->
+                        <Button Style="{StaticResource SidebarMenuButtonStyle}"
+        Visibility="{Binding ShowRewardDisciplineMenu,
+            Converter={StaticResource BoolToVisibilityConverter}}" Command="{Binding NavigateRewardDisciplineCommand}">
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="28"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Text="&#xE734;"
+                                           FontFamily="Segoe MDL2 Assets"
+                                           FontSize="16"/>
+
+                                <TextBlock Grid.Column="1"
+                                           Text="Thưởng/Kỷ luật"/>
+                            </Grid>
+                        </Button>
+
+                        <!-- Báo cáo -->
+                        <Button Style="{StaticResource SidebarMenuButtonStyle}"
+        Visibility="{Binding ShowReportMenu,
+            Converter={StaticResource BoolToVisibilityConverter}}" Command="{Binding NavigateDepartmentSalaryReportCommand}">
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="28"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Text="&#xE9D2;"
+                                           FontFamily="Segoe MDL2 Assets"
+                                           FontSize="16"/>
+
+                                <TextBlock Grid.Column="1"
+                                           Text="Báo cáo"/>
+                            </Grid>
+                        </Button>
+
+                        
+
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- Phần cuối sidebar -->
+                <Border Grid.Row="2"
+                        Padding="10,12"
+                        BorderBrush="#243247"
+                        BorderThickness="0,1,0,0">
+
+                    <StackPanel>
+
+                        <Button Style="{StaticResource SidebarMenuButtonStyle}">
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="28"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Text="?"
+                                           FontSize="15"
+                                           FontWeight="Bold"/>
+
+                                <TextBlock Grid.Column="1"
+                                           Text="Hỗ trợ"/>
+                            </Grid>
+                        </Button>
+
+                        <Button Style="{StaticResource SidebarMenuButtonStyle}"
+                                Click="LogoutButton_Click">
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="28"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Text="&#xE8AC;"
+                                           FontFamily="Segoe MDL2 Assets"
+                                           FontSize="16"/>
+
+                                <TextBlock Grid.Column="1"
+                                           Text="Đăng xuất"/>
+                            </Grid>
+                        </Button>
+
+                    </StackPanel>
+                </Border>
+
+            </Grid>
+        </Border>
+
+        <!-- ==================================================
+             KHU VỰC HIỂN THỊ DASHBOARD VÀ CÁC TRANG KHÁC
+             ================================================== -->
+
+        <Grid Grid.Column="1">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="58"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Thanh trên cùng -->
+            <Border Grid.Row="0"
+                    Background="White"
+                    BorderBrush="#E4E7EC"
+                    BorderThickness="0,0,0,1">
+
+                <Grid Margin="22,0">
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Text="HRM Portal"
+                               Foreground="#101828"
+                               FontSize="17"
+                               FontWeight="Bold"
+                               VerticalAlignment="Center"/>
+
+                    <StackPanel Grid.Column="1"
+                                Orientation="Horizontal"
+                                VerticalAlignment="Center">
+
+                        <TextBlock Text="{Binding CurrentUserName}"
+                                   Foreground="#344054"
+                                   FontSize="13"
+                                   FontWeight="SemiBold"
+                                   VerticalAlignment="Center"/>
+
+                        <Border Width="34"
+                                Height="34"
+                                Margin="10,0,0,0"
+                                Background="#EEF4FF"
+                                CornerRadius="17">
+
+                            <TextBlock Text="&#xE77B;"
+                                       FontFamily="Segoe MDL2 Assets"
+                                       Foreground="#2563EB"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"/>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- DashboardView sẽ xuất hiện tại đây -->
+            <ContentControl Grid.Row="1"
+                            Content="{Binding NavigationService.CurrentViewModel}"/>
+
+        </Grid>
+
+    </Grid>
+</Window>

@@ -1,0 +1,57 @@
+﻿<Application x:Class="PM_QuanLyNhanSu.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+
+             xmlns:views="clr-namespace:PM_QuanLyNhanSu.Views"
+             xmlns:viewModels="clr-namespace:PM_QuanLyNhanSu.ViewModels"
+
+             StartupUri="Views/LoginWindow.xaml">
+
+    <Application.Resources>
+        
+        <DataTemplate DataType="{x:Type viewModels:DashboardViewModel}">
+            <views:DashboardView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type viewModels:DepartmentViewModel}">
+            <views:DepartmentView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type viewModels:EmployeeViewModel}">
+            <views:EmployeeView/>
+        </DataTemplate>
+        
+        <DataTemplate DataType="{x:Type viewModels:AccountRoleViewModel}">
+            <views:AccountRoleView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type viewModels:JobPositionViewModel}">
+            <views:JobPositionView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type viewModels:ContractViewModel}">
+            <views:ContractView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type viewModels:AttendanceViewModel}">
+            <views:AttendanceView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type viewModels:LeaveRequestViewModel}">
+            <views:LeaveRequestView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type viewModels:SalaryViewModel}">
+            <views:SalaryView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type viewModels:RewardDisciplineViewModel}">
+            <views:RewardDisciplineView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type viewModels:DepartmentSalaryReportViewModel}">
+            <views:DepartmentSalaryReportView/>
+        </DataTemplate>
+        
+    </Application.Resources>
+</Application>

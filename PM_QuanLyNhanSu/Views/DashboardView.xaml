@@ -1,0 +1,380 @@
+﻿<UserControl x:Class="PM_QuanLyNhanSu.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:viewModels="clr-namespace:PM_QuanLyNhanSu.ViewModels"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=viewModels:DashboardViewModel, IsDesignTimeCreatable=False}"
+             Background="#F4F6FC">
+
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        <SolidColorBrush x:Key="PrimaryTextBrush" Color="#101828"/>
+        <SolidColorBrush x:Key="SecondaryTextBrush" Color="#667085"/>
+        <SolidColorBrush x:Key="CardBorderBrush" Color="#E4E7EC"/>
+
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="{StaticResource CardBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="Padding" Value="18"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="18" ShadowDepth="2" Opacity="0.07" Color="#344054"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SectionTitleStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+
+        <Style x:Key="SubTextStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+
+        <Style x:Key="ThinProgressBarStyle" TargetType="ProgressBar">
+            <Setter Property="Height" Value="7"/>
+            <Setter Property="Minimum" Value="0"/>
+            <Setter Property="Maximum" Value="100"/>
+            <Setter Property="Background" Value="#EAECF0"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ProgressBar">
+                        <Grid>
+                            <Border Background="{TemplateBinding Background}" CornerRadius="4"/>
+                            <Border x:Name="PART_Track" Background="Transparent" CornerRadius="4"/>
+                            <Border x:Name="PART_Indicator"
+                                    HorizontalAlignment="Left"
+                                    Background="{TemplateBinding Foreground}"
+                                    CornerRadius="4"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <Grid Margin="22">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- KHU 1: HEADER -->
+                <Grid Grid.Row="0" Margin="0,0,0,18">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel>
+                        <TextBlock Text="Tổng quan hệ thống"
+                                   Foreground="{StaticResource PrimaryTextBrush}"
+                                   FontSize="27"
+                                   FontWeight="Bold"/>
+                        <TextBlock Margin="0,5,0,0"
+                                   Text="{Binding GreetingText}"
+                                   Foreground="{StaticResource SecondaryTextBrush}"
+                                   FontSize="13"/>
+                        <TextBlock Margin="0,3,0,0"
+                                   Text="{Binding ScopeText}"
+                                   Foreground="#98A2B3"
+                                   FontSize="11"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" HorizontalAlignment="Right">
+                        <Border HorizontalAlignment="Right"
+                                Padding="12,6"
+                                Background="{Binding RoleBrush}"
+                                CornerRadius="16">
+                            <TextBlock Text="{Binding RoleDisplayName}"
+                                       Foreground="White"
+                                       FontSize="11"
+                                       FontWeight="SemiBold"/>
+                        </Border>
+                        <TextBlock Margin="0,8,0,0"
+                                   Text="{Binding CurrentDateText}"
+                                   Foreground="{StaticResource SecondaryTextBrush}"
+                                   FontSize="11"
+                                   HorizontalAlignment="Right"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- KHU 2: KPI -->
+                <ItemsControl Grid.Row="1" Margin="0,0,0,18" ItemsSource="{Binding KpiCards}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="4"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemContainerStyle>
+                        <Style TargetType="ContentPresenter">
+                            <Setter Property="Margin" Value="0,0,12,0"/>
+                        </Style>
+                    </ItemsControl.ItemContainerStyle>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource CardStyle}" MinHeight="124">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Title}" Foreground="{StaticResource SecondaryTextBrush}" FontSize="12"/>
+                                        <TextBlock Margin="0,8,0,0" Text="{Binding Value}" Foreground="{StaticResource PrimaryTextBrush}" FontSize="25" FontWeight="Bold"/>
+                                        <TextBlock Margin="0,6,0,0" Text="{Binding Subtitle}" Foreground="{Binding AccentBrush}" FontSize="11" TextTrimming="CharacterEllipsis"/>
+                                    </StackPanel>
+                                    <Border Grid.Column="1"
+                                            Width="46" Height="46" Margin="12,0,0,0"
+                                            Background="{Binding BackgroundBrush}"
+                                            CornerRadius="12"
+                                            VerticalAlignment="Top">
+                                        <TextBlock Text="{Binding Glyph}"
+                                                   FontFamily="Segoe MDL2 Assets"
+                                                   FontSize="21"
+                                                   Foreground="{Binding AccentBrush}"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center"/>
+                                    </Border>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <!-- KHU 3 + KHU 4 -->
+                <Grid Grid.Row="2" Margin="0,0,0,18">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.65*"/>
+                        <ColumnDefinition Width="16"/>
+                        <ColumnDefinition Width="0.95*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- KHU 3: TÌNH HÌNH NHÂN SỰ -->
+                    <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="Tình hình nhân sự hôm nay" Style="{StaticResource SectionTitleStyle}"/>
+                                    <TextBlock Margin="0,4,0,0"
+                                               Text="Dữ liệu lấy từ bảng employee và attendance."
+                                               Style="{StaticResource SubTextStyle}"/>
+                                </StackPanel>
+                                <Border Grid.Column="1" Padding="9,5" Background="#EEF4FF" CornerRadius="12" VerticalAlignment="Top">
+                                    <TextBlock Text="{Binding TodayLabel}" Foreground="#155EEF" FontSize="10" FontWeight="SemiBold"/>
+                                </Border>
+                            </Grid>
+
+                            <ItemsControl Margin="0,16,0,0" ItemsSource="{Binding PrimaryItems}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <UniformGrid Columns="4"/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemContainerStyle>
+                                    <Style TargetType="ContentPresenter">
+                                        <Setter Property="Margin" Value="0,0,10,0"/>
+                                    </Style>
+                                </ItemsControl.ItemContainerStyle>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Padding="12"
+                                                MinHeight="92"
+                                                Background="{Binding BackgroundBrush}"
+                                                BorderBrush="{Binding AccentBrush}"
+                                                BorderThickness="0,0,0,2"
+                                                CornerRadius="10">
+                                            <StackPanel>
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{Binding Glyph}" FontFamily="Segoe MDL2 Assets" FontSize="17" Foreground="{Binding AccentBrush}"/>
+                                                    <TextBlock Grid.Column="1" Text="{Binding Value}" Foreground="{StaticResource PrimaryTextBrush}" FontSize="22" FontWeight="Bold"/>
+                                                </Grid>
+                                                <TextBlock Margin="0,8,0,0" Text="{Binding Title}" Foreground="{StaticResource PrimaryTextBrush}" FontSize="11" FontWeight="SemiBold"/>
+                                                <TextBlock Margin="0,2,0,0" Text="{Binding Description}" Foreground="{StaticResource SecondaryTextBrush}" FontSize="9" TextTrimming="CharacterEllipsis"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <!-- KHUNG BIỂU ĐỒ TẠM THỜI -->
+                            <Border Margin="0,16,0,0"
+                                    Padding="16"
+                                    Height="238"
+                                    Background="#F8FAFC"
+                                    BorderBrush="#EAECF0"
+                                    BorderThickness="1"
+                                    CornerRadius="12">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="*"/>
+                                    </Grid.RowDefinitions>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <TextBlock Text="Cơ cấu trạng thái nhân sự" Foreground="{StaticResource PrimaryTextBrush}" FontSize="13" FontWeight="SemiBold"/>
+                                            <TextBlock Margin="0,3,0,0" Text="Khung biểu đồ đơn giản, chưa dùng thư viện chart." Foreground="{StaticResource SecondaryTextBrush}" FontSize="10"/>
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="1" Text="Theo trạng thái hồ sơ" Foreground="#98A2B3" FontSize="9" VerticalAlignment="Center"/>
+                                    </Grid>
+
+                                    <ItemsControl Grid.Row="1" Margin="12,14,12,0" ItemsSource="{Binding WorkforceChartItems}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <UniformGrid Columns="4"/>
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid Margin="10,0">
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="Auto"/>
+                                                        <RowDefinition Height="Auto"/>
+                                                    </Grid.RowDefinitions>
+                                                    <Border Grid.Row="0"
+                                                            Width="44"
+                                                            Height="{Binding BarHeight}"
+                                                            Background="{Binding AccentBrush}"
+                                                            CornerRadius="7,7,2,2"
+                                                            VerticalAlignment="Bottom"
+                                                            HorizontalAlignment="Center"/>
+                                                    <TextBlock Grid.Row="1" Margin="0,7,0,0" Text="{Binding Value}" Foreground="{StaticResource PrimaryTextBrush}" FontSize="13" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                                    <TextBlock Grid.Row="2" Margin="0,2,0,0" Text="{Binding Title}" Foreground="{StaticResource SecondaryTextBrush}" FontSize="9" TextAlignment="Center" TextWrapping="Wrap"/>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </Grid>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- KHU 4: YÊU CẦU CHỜ XỬ LÝ -->
+                    <Border Grid.Column="2" Style="{StaticResource CardStyle}">
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="Yêu cầu chờ xử lý" Style="{StaticResource SectionTitleStyle}"/>
+                                    <TextBlock Margin="0,4,0,0"
+                                               Text="Đơn nghỉ, hợp đồng và bảng lương cần chú ý."
+                                               Style="{StaticResource SubTextStyle}"/>
+                                </StackPanel>
+                                <TextBlock Grid.Column="1" Text="⋮" Foreground="#667085" FontSize="20"/>
+                            </Grid>
+
+                            <ItemsControl Margin="0,14,0,0" ItemsSource="{Binding SecondaryItems}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Margin="0,0,0,10" Padding="11" Background="#F8FAFC" BorderBrush="#E4E7EC" BorderThickness="1" CornerRadius="10">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="5"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Border Width="4" Background="{Binding AccentBrush}" CornerRadius="2"/>
+                                                <StackPanel Grid.Column="1" Margin="10,0,8,0">
+                                                    <TextBlock Text="{Binding Title}" Foreground="{StaticResource PrimaryTextBrush}" FontSize="11" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                                    <TextBlock Margin="0,4,0,0" Text="{Binding Description}" Foreground="{StaticResource SecondaryTextBrush}" FontSize="9" TextWrapping="Wrap"/>
+                                                </StackPanel>
+                                                <Border Grid.Column="2" Padding="7,4" Background="{Binding BadgeBackground}" CornerRadius="10" VerticalAlignment="Top">
+                                                    <TextBlock Text="{Binding BadgeText}" Foreground="{Binding AccentBrush}" FontSize="8" FontWeight="SemiBold"/>
+                                                </Border>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- KHU 5 -->
+                <Grid Grid.Row="3">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.1*"/>
+                        <ColumnDefinition Width="16"/>
+                        <ColumnDefinition Width="0.9*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+                        <StackPanel>
+                            <TextBlock Text="KPI hiệu suất hệ thống" Style="{StaticResource SectionTitleStyle}"/>
+                            <TextBlock Margin="0,4,0,14" Text="Các tỷ lệ được tính trực tiếp từ dữ liệu hiện có." Style="{StaticResource SubTextStyle}"/>
+                            <ItemsControl ItemsSource="{Binding PerformanceItems}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Margin="0,0,0,13">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Text="{Binding Title}" Foreground="{StaticResource PrimaryTextBrush}" FontSize="10" FontWeight="SemiBold"/>
+                                                <TextBlock Grid.Column="1" Text="{Binding ValueText}" Foreground="{StaticResource PrimaryTextBrush}" FontSize="10" FontWeight="SemiBold"/>
+                                            </Grid>
+                                            <ProgressBar Margin="0,6,0,0"
+                                                         Value="{Binding Percentage}"
+                                                         Foreground="{Binding AccentBrush}"
+                                                         Style="{StaticResource ThinProgressBarStyle}"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+
+                    
+                </Grid>
+            </Grid>
+        </ScrollViewer>
+
+        <Border Margin="22"
+                Padding="14"
+                VerticalAlignment="Top"
+                Background="#FEF3F2"
+                BorderBrush="#FDA29B"
+                BorderThickness="1"
+                CornerRadius="10"
+                Visibility="{Binding HasError, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <TextBlock Text="{Binding ErrorMessage}" Foreground="#B42318" FontSize="12" TextWrapping="Wrap"/>
+        </Border>
+
+        <Border Background="#66FFFFFF"
+                Visibility="{Binding IsLoading, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock Text="Đang tải dữ liệu tổng quan..." Foreground="#344054" FontSize="13" FontWeight="SemiBold"/>
+                <ProgressBar Margin="0,12,0,0" Width="210" Height="5" IsIndeterminate="True"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

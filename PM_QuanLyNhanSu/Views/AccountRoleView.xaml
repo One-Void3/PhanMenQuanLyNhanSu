@@ -1,0 +1,798 @@
+﻿<UserControl x:Class="PM_QuanLyNhanSu.Views.AccountRoleView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:viewModels="clr-namespace:PM_QuanLyNhanSu.ViewModels"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=viewModels:AccountRoleViewModel,
+                                              IsDesignTimeCreatable=False}"
+             Background="#F4F6FC">
+
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+
+        <SolidColorBrush x:Key="PrimaryBrush" Color="#155EEF"/>
+        <SolidColorBrush x:Key="PrimaryDarkBrush" Color="#004EEB"/>
+        <SolidColorBrush x:Key="PrimaryTextBrush" Color="#101828"/>
+        <SolidColorBrush x:Key="SecondaryTextBrush" Color="#667085"/>
+        <SolidColorBrush x:Key="BorderBrush" Color="#E4E7EC"/>
+        <SolidColorBrush x:Key="ErrorBrush" Color="#D92D20"/>
+        <SolidColorBrush x:Key="SuccessBrush" Color="#039855"/>
+
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="Padding" Value="18"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="18"
+                                      ShadowDepth="2"
+                                      Opacity="0.06"
+                                      Color="#344054"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="InputStyle" TargetType="TextBox">
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Padding" Value="11,0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#D0D5DD"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        </Style>
+
+        <Style x:Key="PasswordStyle" TargetType="PasswordBox">
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Padding" Value="11,0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#D0D5DD"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <Style x:Key="ComboStyle" TargetType="ComboBox">
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Padding" Value="9,0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#D0D5DD"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Padding" Value="15,0"/>
+            <Setter Property="Background" Value="{StaticResource PrimaryBrush}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBorder"
+                                Padding="{TemplateBinding Padding}"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="{StaticResource PrimaryDarkBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Opacity"
+                                        Value="0.85"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#D0D5DD"/>
+                                <Setter Property="Foreground" Value="#98A2B3"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryButtonStyle"
+               TargetType="Button"
+               BasedOn="{StaticResource PrimaryButtonStyle}">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#344054"/>
+            <Setter Property="BorderBrush" Value="#D0D5DD"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBorder"
+                                Padding="{TemplateBinding Padding}"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#F2F4F7"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#F2F4F7"/>
+                                <Setter Property="Foreground"
+                                        Value="#98A2B3"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="DangerButtonStyle"
+               TargetType="Button"
+               BasedOn="{StaticResource PrimaryButtonStyle}">
+            <Setter Property="Background" Value="#D92D20"/>
+        </Style>
+
+        <Style x:Key="WarningButtonStyle"
+               TargetType="Button"
+               BasedOn="{StaticResource PrimaryButtonStyle}">
+            <Setter Property="Background" Value="#DC6803"/>
+        </Style>
+
+        <Style x:Key="LabelStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#344054"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,0,0,7"/>
+        </Style>
+
+        <Style x:Key="DataGridHeaderStyle"
+               TargetType="DataGridColumnHeader">
+            <Setter Property="Height" Value="42"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="Background" Value="#F9FAFB"/>
+            <Setter Property="Foreground" Value="#475467"/>
+            <Setter Property="BorderBrush" Value="#EAECF0"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+
+        <Style x:Key="DataGridCellStyle"
+               TargetType="DataGridCell">
+            <Setter Property="Padding" Value="10,7"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        </Style>
+
+        <Style TargetType="TabItem">
+            <Setter Property="Padding" Value="14,9"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="22">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- HEADER -->
+        <Grid Grid.Row="0" Margin="0,0,0,18">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel>
+                <TextBlock Text="Quản lý tài khoản và vai trò"
+                           Foreground="{StaticResource PrimaryTextBrush}"
+                           FontSize="27"
+                           FontWeight="Bold"/>
+                <TextBlock Margin="0,5,0,0"
+                           Text="Tạo tài khoản cho nhân viên, gán vai trò, khóa/mở, đặt lại mật khẩu và quản lý 2FA."
+                           Foreground="{StaticResource SecondaryTextBrush}"
+                           FontSize="13"/>
+                <TextBlock Margin="0,4,0,0"
+                           Text="{Binding PermissionText}"
+                           Foreground="#98A2B3"
+                           FontSize="11"/>
+            </StackPanel>
+
+            <Button Grid.Column="1"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    Command="{Binding NewCommand}"
+                    Visibility="{Binding CanManageAccounts,
+                                         Converter={StaticResource BoolToVisibilityConverter}}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="&#xE710;"
+                               Margin="0,0,8,0"
+                               FontFamily="Segoe MDL2 Assets"
+                               FontSize="15"/>
+                    <TextBlock Text="Tạo tài khoản"/>
+                </StackPanel>
+            </Button>
+        </Grid>
+
+        <!-- KPI -->
+        <UniformGrid Grid.Row="1"
+                     Margin="0,0,0,18"
+                     Columns="4">
+            <Border Margin="0,0,10,0"
+                    Style="{StaticResource CardStyle}"
+                    Padding="16">
+                <StackPanel>
+                    <TextBlock Text="Tổng tài khoản"
+                               Foreground="{StaticResource SecondaryTextBrush}"
+                               FontSize="11"/>
+                    <TextBlock Margin="0,7,0,0"
+                               Text="{Binding TotalAccountsText}"
+                               Foreground="{StaticResource PrimaryTextBrush}"
+                               FontSize="24"
+                               FontWeight="Bold"/>
+                </StackPanel>
+            </Border>
+
+            <Border Margin="0,0,10,0"
+                    Style="{StaticResource CardStyle}"
+                    Padding="16">
+                <StackPanel>
+                    <TextBlock Text="Đang hoạt động"
+                               Foreground="{StaticResource SecondaryTextBrush}"
+                               FontSize="11"/>
+                    <TextBlock Margin="0,7,0,0"
+                               Text="{Binding ActiveAccountsText}"
+                               Foreground="#027A48"
+                               FontSize="24"
+                               FontWeight="Bold"/>
+                </StackPanel>
+            </Border>
+
+            <Border Margin="0,0,10,0"
+                    Style="{StaticResource CardStyle}"
+                    Padding="16">
+                <StackPanel>
+                    <TextBlock Text="Đang bị khóa"
+                               Foreground="{StaticResource SecondaryTextBrush}"
+                               FontSize="11"/>
+                    <TextBlock Margin="0,7,0,0"
+                               Text="{Binding LockedAccountsText}"
+                               Foreground="#B42318"
+                               FontSize="24"
+                               FontWeight="Bold"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}"
+                    Padding="16">
+                <StackPanel>
+                    <TextBlock Text="Đã bật 2FA"
+                               Foreground="{StaticResource SecondaryTextBrush}"
+                               FontSize="11"/>
+                    <TextBlock Margin="0,7,0,0"
+                               Text="{Binding TwoFactorAccountsText}"
+                               Foreground="#175CD3"
+                               FontSize="24"
+                               FontWeight="Bold"/>
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+
+        <!-- SEARCH -->
+        <Border Grid.Row="2"
+                Margin="0,0,0,18"
+                Style="{StaticResource CardStyle}"
+                Padding="14">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="210"/>
+                    <ColumnDefinition Width="190"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBox Grid.Column="0"
+                         Margin="0,0,10,0"
+                         Style="{StaticResource InputStyle}"
+                         Text="{Binding SearchText,
+                                        UpdateSourceTrigger=PropertyChanged}"
+                         ToolTip="Tìm theo username, mã nhân viên, họ tên, email hoặc vai trò"/>
+
+                <ComboBox Grid.Column="1"
+                          Margin="0,0,10,0"
+                          Style="{StaticResource ComboStyle}"
+                          ItemsSource="{Binding RoleFilters}"
+                          SelectedItem="{Binding SelectedRoleFilter}"
+                          DisplayMemberPath="DisplayName"/>
+
+                <ComboBox Grid.Column="2"
+                          Margin="0,0,10,0"
+                          Style="{StaticResource ComboStyle}"
+                          ItemsSource="{Binding StatusFilters}"
+                          SelectedItem="{Binding SelectedStatusFilter}"
+                          DisplayMemberPath="DisplayName"/>
+
+                <Button Grid.Column="3"
+                        Margin="0,0,8,0"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        Command="{Binding SearchCommand}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE721;"
+                                   Margin="0,0,7,0"
+                                   FontFamily="Segoe MDL2 Assets"/>
+                        <TextBlock Text="Tìm kiếm"/>
+                    </StackPanel>
+                </Button>
+
+                <Button Grid.Column="4"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Command="{Binding ClearSearchCommand}"
+                        Content="Làm mới"/>
+            </Grid>
+        </Border>
+
+        <!-- MAIN -->
+        <Grid Grid.Row="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.55*"/>
+                <ColumnDefinition Width="18"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- ACCOUNT LIST -->
+            <Border Grid.Column="0"
+                    Style="{StaticResource CardStyle}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0"
+                          Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel>
+                            <TextBlock Text="Danh sách tài khoản"
+                                       Foreground="{StaticResource PrimaryTextBrush}"
+                                       FontSize="16"
+                                       FontWeight="SemiBold"/>
+                            <TextBlock Margin="0,4,0,0"
+                                       Text="Chọn một tài khoản để xem thông tin và thao tác bảo mật."
+                                       Foreground="{StaticResource SecondaryTextBrush}"
+                                       FontSize="11"/>
+                        </StackPanel>
+
+                        <Border Grid.Column="1"
+                                Padding="10,5"
+                                Background="#EEF4FF"
+                                CornerRadius="12">
+                            <TextBlock Text="{Binding AccountCountText}"
+                                       Foreground="{StaticResource PrimaryBrush}"
+                                       FontSize="11"
+                                       FontWeight="SemiBold"/>
+                        </Border>
+                    </Grid>
+
+                    <DataGrid Grid.Row="1"
+                              ItemsSource="{Binding Accounts}"
+                              SelectedItem="{Binding SelectedAccount,
+                                                     Mode=TwoWay}"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False"
+                              CanUserDeleteRows="False"
+                              HeadersVisibility="Column"
+                              GridLinesVisibility="Horizontal"
+                              HorizontalGridLinesBrush="#EAECF0"
+                              Background="White"
+                              BorderThickness="0"
+                              RowHeight="49"
+                              ColumnHeaderStyle="{StaticResource DataGridHeaderStyle}"
+                              CellStyle="{StaticResource DataGridCellStyle}"
+                              SelectionMode="Single"
+                              SelectionUnit="FullRow">
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Username"
+                                                Width="135"
+                                                Binding="{Binding Username}"/>
+                            <DataGridTextColumn Header="Nhân viên"
+                                                Width="180"
+                                                Binding="{Binding EmployeeDisplayName}"/>
+                            <DataGridTextColumn Header="Vai trò"
+                                                Width="105"
+                                                Binding="{Binding RoleName}"/>
+                            <DataGridTextColumn Header="Lần sai"
+                                                Width="65"
+                                                Binding="{Binding FailedLoginCount}"/>
+                            <DataGridTextColumn Header="Đăng nhập gần nhất"
+                                                Width="135"
+                                                Binding="{Binding LastLoginText}"/>
+                            <DataGridTemplateColumn Header="Trạng thái"
+                                                    Width="105">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border Padding="9,4"
+                                                HorizontalAlignment="Left"
+                                                Background="{Binding StatusBackground}"
+                                                CornerRadius="10">
+                                            <TextBlock Text="{Binding StatusText}"
+                                                       Foreground="{Binding StatusForeground}"
+                                                       FontSize="10"
+                                                       FontWeight="SemiBold"/>
+                                        </Border>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <TextBlock Grid.Row="2"
+                               Margin="0,12,0,0"
+                               Text="{Binding LoadingText}"
+                               Foreground="{StaticResource SecondaryTextBrush}"
+                               FontSize="11"/>
+                </Grid>
+            </Border>
+
+            <!-- RIGHT PANEL -->
+            <Border Grid.Column="2"
+                    Style="{StaticResource CardStyle}"
+                    Padding="0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0"
+                                Margin="18,18,18,12">
+                        <TextBlock Text="{Binding FormTitle}"
+                                   Foreground="{StaticResource PrimaryTextBrush}"
+                                   FontSize="17"
+                                   FontWeight="SemiBold"/>
+                        <TextBlock Margin="0,5,0,0"
+                                   Text="{Binding FormDescription}"
+                                   Foreground="{StaticResource SecondaryTextBrush}"
+                                   FontSize="11"
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
+
+                    <TabControl Grid.Row="1"
+                                Margin="14,0,14,0"
+                                Background="White"
+                                BorderBrush="#EAECF0"
+                                BorderThickness="1">
+
+                        <!-- ACCOUNT -->
+                        <TabItem Header="Tài khoản">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <StackPanel Margin="16">
+                                    <Border Margin="0,0,0,14"
+                                            Padding="11"
+                                            Background="#FFFAEB"
+                                            BorderBrush="#FEDF89"
+                                            BorderThickness="1"
+                                            CornerRadius="8"
+                                            Visibility="{Binding ShowReadOnlyNotice,
+                                                                 Converter={StaticResource BoolToVisibilityConverter}}">
+                                        <TextBlock Text="{Binding ReadOnlyNoticeText}"
+                                                   Foreground="#B54708"
+                                                   FontSize="11"
+                                                   TextWrapping="Wrap"/>
+                                    </Border>
+
+                                    <TextBlock Style="{StaticResource LabelStyle}"
+                                               Text="Nhân viên *"/>
+                                    <ComboBox Margin="0,0,0,13"
+                                              Style="{StaticResource ComboStyle}"
+                                              ItemsSource="{Binding EmployeeOptions}"
+                                              SelectedItem="{Binding SelectedEmployee,
+                                                                     Mode=TwoWay}"
+                                              DisplayMemberPath="DisplayName"
+                                              IsEnabled="{Binding CanSelectEmployee}"/>
+
+                                    <TextBlock Style="{StaticResource LabelStyle}"
+                                               Text="Tên đăng nhập *"/>
+                                    <TextBox Margin="0,0,0,13"
+                                             Style="{StaticResource InputStyle}"
+                                             Text="{Binding Username,
+                                                            UpdateSourceTrigger=PropertyChanged}"
+                                             IsEnabled="{Binding CanEditCoreFields}"
+                                             MaxLength="50"/>
+
+                                    <TextBlock Style="{StaticResource LabelStyle}"
+                                               Text="Vai trò *"/>
+                                    <ComboBox Margin="0,0,0,13"
+                                              Style="{StaticResource ComboStyle}"
+                                              ItemsSource="{Binding RoleOptions}"
+                                              SelectedItem="{Binding SelectedRole,
+                                                                     Mode=TwoWay}"
+                                              DisplayMemberPath="DisplayName"
+                                              IsEnabled="{Binding CanEditRole}"/>
+
+                                    <CheckBox Margin="0,0,0,12"
+                                              Content="Cho phép tài khoản đăng nhập"
+                                              IsChecked="{Binding IsActive}"
+                                              IsEnabled="{Binding CanEditActivation}"
+                                              Foreground="#344054"
+                                              FontSize="12"/>
+
+                                    <CheckBox Margin="0,0,0,6"
+                                              Content="Bật xác thực hai bước (2FA)"
+                                              IsChecked="{Binding TwoFactorEnabled}"
+                                              IsEnabled="{Binding CanManageTwoFactor}"
+                                              Foreground="#344054"
+                                              FontSize="12"/>
+
+                                    <TextBlock Margin="0,0,0,15"
+                                               Text="Cột two_factor_enabled được lưu vào database. Để 2FA hoạt động đầy đủ, bước đăng nhập còn cần secret/OTP và màn hình xác minh."
+                                               Foreground="#98A2B3"
+                                               FontSize="10"
+                                               TextWrapping="Wrap"/>
+
+                                    <Border Padding="12"
+                                            Background="#F9FAFB"
+                                            BorderBrush="#EAECF0"
+                                            BorderThickness="1"
+                                            CornerRadius="8"
+                                            Visibility="{Binding IsExistingAccount,
+                                                                 Converter={StaticResource BoolToVisibilityConverter}}">
+                                        <StackPanel>
+                                            <TextBlock Text="Thông tin bảo mật hiện tại"
+                                                       Foreground="#344054"
+                                                       FontWeight="SemiBold"
+                                                       FontSize="12"/>
+                                            <TextBlock Margin="0,7,0,0"
+                                                       Text="{Binding SecurityStatusText}"
+                                                       Foreground="#667085"
+                                                       FontSize="11"
+                                                       TextWrapping="Wrap"/>
+                                            <TextBlock Margin="0,4,0,0"
+                                                       Text="{Binding LockedUntilText}"
+                                                       Foreground="#667085"
+                                                       FontSize="11"
+                                                       TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- Initial password when creating -->
+                                    <StackPanel Margin="0,16,0,0"
+                                                Visibility="{Binding IsNewAccount,
+                                                                     Converter={StaticResource BoolToVisibilityConverter}}">
+                                        <TextBlock Text="Mật khẩu ban đầu"
+                                                   Foreground="{StaticResource PrimaryTextBrush}"
+                                                   FontSize="14"
+                                                   FontWeight="SemiBold"/>
+                                        <TextBlock Margin="0,4,0,13"
+                                                   Text="Mật khẩu được băm PBKDF2 trước khi ghi vào account.password_hash."
+                                                   Foreground="#667085"
+                                                   FontSize="10"
+                                                   TextWrapping="Wrap"/>
+
+                                        <TextBlock Style="{StaticResource LabelStyle}"
+                                                   Text="Mật khẩu *"/>
+                                        <PasswordBox x:Name="CreatePasswordBox"
+                                                     Margin="0,0,0,13"
+                                                     Style="{StaticResource PasswordStyle}"
+                                                     PasswordChanged="CreatePasswordBox_PasswordChanged"/>
+
+                                        <TextBlock Style="{StaticResource LabelStyle}"
+                                                   Text="Xác nhận mật khẩu *"/>
+                                        <PasswordBox x:Name="CreateConfirmPasswordBox"
+                                                     Style="{StaticResource PasswordStyle}"
+                                                     PasswordChanged="CreateConfirmPasswordBox_PasswordChanged"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </TabItem>
+
+                        <!-- SECURITY -->
+                        <TabItem Header="Bảo mật">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <StackPanel Margin="16">
+                                    <TextBlock Text="{Binding PasswordSectionTitle}"
+                                               Foreground="{StaticResource PrimaryTextBrush}"
+                                               FontSize="15"
+                                               FontWeight="SemiBold"/>
+                                    <TextBlock Margin="0,5,0,16"
+                                               Text="{Binding PasswordSectionDescription}"
+                                               Foreground="#667085"
+                                               FontSize="11"
+                                               TextWrapping="Wrap"/>
+
+                                    <StackPanel Visibility="{Binding RequiresCurrentPassword,
+                                                                     Converter={StaticResource BoolToVisibilityConverter}}">
+                                        <TextBlock Style="{StaticResource LabelStyle}"
+                                                   Text="Mật khẩu hiện tại *"/>
+                                        <PasswordBox x:Name="CurrentPasswordBox"
+                                                     Margin="0,0,0,13"
+                                                     Style="{StaticResource PasswordStyle}"
+                                                     PasswordChanged="CurrentPasswordBox_PasswordChanged"/>
+                                    </StackPanel>
+
+                                    <TextBlock Style="{StaticResource LabelStyle}"
+                                               Text="Mật khẩu mới *"/>
+                                    <PasswordBox x:Name="ResetPasswordBox"
+                                                 Margin="0,0,0,13"
+                                                 Style="{StaticResource PasswordStyle}"
+                                                 PasswordChanged="ResetPasswordBox_PasswordChanged"/>
+
+                                    <TextBlock Style="{StaticResource LabelStyle}"
+                                               Text="Xác nhận mật khẩu mới *"/>
+                                    <PasswordBox x:Name="ResetConfirmPasswordBox"
+                                                 Margin="0,0,0,8"
+                                                 Style="{StaticResource PasswordStyle}"
+                                                 PasswordChanged="ResetConfirmPasswordBox_PasswordChanged"/>
+
+                                    <TextBlock Text="Tối thiểu 8 ký tự, có chữ hoa, chữ thường, số và ký tự đặc biệt."
+                                               Foreground="#98A2B3"
+                                               FontSize="10"
+                                               TextWrapping="Wrap"/>
+
+                                    <StackPanel Margin="0,18,0,0"
+                                                Orientation="Horizontal">
+                                        <Button Margin="0,0,8,0"
+                                                Style="{StaticResource PrimaryButtonStyle}"
+                                                Command="{Binding ResetPasswordCommand}"
+                                                Visibility="{Binding CanUsePasswordAction,
+                                                                     Converter={StaticResource BoolToVisibilityConverter}}"
+                                                Content="{Binding PasswordActionText}"/>
+
+                                        <Button Style="{StaticResource WarningButtonStyle}"
+                                                Command="{Binding UnlockCommand}"
+                                                Visibility="{Binding CanUnlockSelected,
+                                                                     Converter={StaticResource BoolToVisibilityConverter}}"
+                                                Content="Mở khóa đăng nhập"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </TabItem>
+
+                        <!-- ROLES -->
+                        <TabItem Header="Vai trò"
+                                 Visibility="{Binding ShowRoleSummary,
+                                                      Converter={StaticResource BoolToVisibilityConverter}}">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <ItemsControl Margin="12"
+                                              ItemsSource="{Binding RoleSummaries}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Margin="0,0,0,10"
+                                                    Padding="13"
+                                                    Background="#F9FAFB"
+                                                    BorderBrush="#EAECF0"
+                                                    BorderThickness="1"
+                                                    CornerRadius="9">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+
+                                                    <StackPanel>
+                                                        <TextBlock Text="{Binding DisplayName}"
+                                                                   Foreground="#101828"
+                                                                   FontSize="13"
+                                                                   FontWeight="SemiBold"/>
+                                                        <TextBlock Margin="0,4,0,0"
+                                                                   Text="{Binding Description}"
+                                                                   Foreground="#667085"
+                                                                   FontSize="10"
+                                                                   TextWrapping="Wrap"/>
+                                                    </StackPanel>
+
+                                                    <Border Grid.Column="1"
+                                                            Margin="10,0,0,0"
+                                                            Padding="9,4"
+                                                            Background="#EEF4FF"
+                                                            CornerRadius="10"
+                                                            VerticalAlignment="Top">
+                                                        <TextBlock Text="{Binding AccountCountText}"
+                                                                   Foreground="#155EEF"
+                                                                   FontSize="10"
+                                                                   FontWeight="SemiBold"/>
+                                                    </Border>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </TabItem>
+                    </TabControl>
+
+                    <!-- MESSAGES + ACTIONS -->
+                    <StackPanel Grid.Row="2"
+                                Margin="18,12,18,18">
+                        <Border Margin="0,0,0,10"
+                                Padding="11"
+                                Background="#FEF3F2"
+                                BorderBrush="#FECDCA"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Visibility="{Binding HasError,
+                                                     Converter={StaticResource BoolToVisibilityConverter}}">
+                            <TextBlock Text="{Binding ErrorMessage}"
+                                       Foreground="{StaticResource ErrorBrush}"
+                                       FontSize="11"
+                                       TextWrapping="Wrap"/>
+                        </Border>
+
+                        <Border Margin="0,0,0,10"
+                                Padding="11"
+                                Background="#ECFDF3"
+                                BorderBrush="#ABEFC6"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Visibility="{Binding HasSuccess,
+                                                     Converter={StaticResource BoolToVisibilityConverter}}">
+                            <TextBlock Text="{Binding SuccessMessage}"
+                                       Foreground="{StaticResource SuccessBrush}"
+                                       FontSize="11"
+                                       TextWrapping="Wrap"/>
+                        </Border>
+
+                        <Grid Visibility="{Binding CanManageAccounts,
+                                                   Converter={StaticResource BoolToVisibilityConverter}}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Orientation="Horizontal">
+                                <Button Margin="0,0,8,0"
+                                        Style="{StaticResource PrimaryButtonStyle}"
+                                        Command="{Binding SaveCommand}"
+                                        Content="{Binding SaveButtonText}"/>
+                                <Button Style="{StaticResource SecondaryButtonStyle}"
+                                        Command="{Binding CancelCommand}"
+                                        Content="Hủy"/>
+                            </StackPanel>
+
+                            <Button Grid.Column="1"
+                                    Style="{StaticResource DangerButtonStyle}"
+                                    Command="{Binding ToggleActiveCommand}"
+                                    Visibility="{Binding IsExistingAccount,
+                                                         Converter={StaticResource BoolToVisibilityConverter}}"
+                                    Content="{Binding ToggleActiveButtonText}"/>
+                        </Grid>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>
